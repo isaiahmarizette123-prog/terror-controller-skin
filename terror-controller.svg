@@ -1,37 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600"><defs><linearGradient id="shell" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9dce5"/></linearGradient><linearGradient id="violet"><stop stop-color="#d45cff"/><stop offset="1" stop-color="#6510bd"/></linearGradient></defs><path d="M110 125Q140 55 255 60H645Q760 55 790 125L875 375Q895 455 820 500L750 540Q690 565 650 505L590 435H310L250 505Q210 565 150 540L80 500Q5 455 25 375Z" fill="url(#shell)" stroke="#17151e" stroke-width="13"/><path d="M35 370Q65 290 130 250L215 330L250 505Q210 565 150 540L80 500Q5 455 25 375Z M865 370Q835 290 770 250L685 330L650 505Q690 565 750 540L820 500Q895 455 875 375Z" fill="#17171d"/><path d="M65 375L190 280L155 365L250 315L205 405L125 450Z M835 375L710 280L745 365L650 315L695 405L775 450Z" fill="url(#violet)"/><circle cx="300" cy="230" r="73" fill="none" stroke="#9229e8" stroke-width="12"/><circle cx="600" cy="350" r="73" fill="none" stroke="#9229e8" stroke-width="12"/><circle cx="300" cy="230" r="56" fill="#17171d"/><circle cx="600" cy="350" r="56" fill="#17171d"/><circle cx="310" cy="390" r="61" fill="#111116" stroke="#8e28e8" stroke-width="5"/><path d="M293 338H327V372H361V406H327V440H293V406H259V372H293Z" fill="#25252d" stroke="#050507" stroke-width="5"/><g fill="#15151b" stroke="#8c22e8" stroke-width="5"><circle cx="745" cy="230" r="31"/><circle cx="790" cy="275" r="31"/><circle cx="700" cy="275" r="31"/><circle cx="745" cy="320" r="31"/></g><g fill="#c06aff" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle"><text x="745" y="238">Y</text><text x="790" y="283">B</text><text x="700" y="283">X</text><text x="745" y="328">A</text></g><path d="M410 160h110v42H410z" fill="#18171d" stroke="#8b25df" stroke-width="3"/><text x="465" y="190" font-family="Arial" font-size="24" font-weight="bold" fill="#c77bff" text-anchor="middle">T</text>
-<!-- Finished upper shell: shoulder/trigger housings, seam lines and center details -->
-<g stroke="#17151e" stroke-width="8" stroke-linejoin="round">
-  <path d="M126 137 Q145 91 204 88 L290 91 Q315 96 322 123 L310 153 Q260 142 213 154 L151 169Z" fill="#25232c"/>
-  <path d="M774 137 Q755 91 696 88 L610 91 Q585 96 578 123 L590 153 Q640 142 687 154 L749 169Z" fill="#25232c"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+<defs>
+ <linearGradient id="shell" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#e8e8f0"/><stop offset="1" stop-color="#aeb1c0"/></linearGradient>
+ <linearGradient id="grip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#292832"/><stop offset="1" stop-color="#09090e"/></linearGradient>
+ <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ed8aff"/><stop offset=".48" stop-color="#a52cff"/><stop offset="1" stop-color="#5710a7"/></linearGradient>
+ <linearGradient id="button" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#45434f"/><stop offset="1" stop-color="#111117"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<!-- soft grounding shadow -->
+<path d="M125 155Q150 75 260 75H640Q750 75 775 155L860 380Q885 455 815 495L750 532Q680 565 640 500L585 425H315L260 500Q220 565 150 532L85 495Q15 455 40 380Z" fill="#000" opacity=".45" filter="url(#shadow)"/>
+<!-- continuous outer shell -->
+<path d="M125 145Q150 65 260 65H640Q750 65 775 145L860 370Q890 450 815 495L750 535Q680 570 640 500L585 420H315L260 500Q220 570 150 535L85 495Q10 450 40 370Z" fill="url(#shell)" stroke="#111018" stroke-width="15" stroke-linejoin="round"/>
+<!-- dark grip panels -->
+<path d="M48 370Q78 285 145 245L215 300L257 492Q220 555 157 525L91 486Q25 445 48 370Z" fill="url(#grip)" stroke="#09090e" stroke-width="5"/>
+<path d="M852 370Q822 285 755 245L685 300L643 492Q680 555 743 525L809 486Q875 445 852 370Z" fill="url(#grip)" stroke="#09090e" stroke-width="5"/>
+<!-- grip armor stripes -->
+<path d="M72 384L174 287L199 318L112 420Z M828 384L726 287L701 318L788 420Z" fill="url(#purple)" opacity=".95"/>
+<path d="M100 453L187 367L198 405L135 477Z M800 453L713 367L702 405L765 477Z" fill="#5c1a91"/>
+<!-- upper shoulder housings -->
+<path d="M135 145Q150 93 220 91L315 95Q337 98 343 125L329 157Q260 143 178 169Z" fill="#25232e" stroke="#111018" stroke-width="7"/>
+<path d="M765 145Q750 93 680 91L585 95Q563 98 557 125L571 157Q640 143 722 169Z" fill="#25232e" stroke="#111018" stroke-width="7"/>
+<path d="M165 116Q185 98 222 101L302 105Q318 108 322 124L311 140Q242 130 184 151Z" fill="url(#purple)" stroke="#09090e" stroke-width="4"/>
+<path d="M735 116Q715 98 678 101L598 105Q582 108 578 124L589 140Q658 130 716 151Z" fill="url(#purple)" stroke="#09090e" stroke-width="4"/>
+<rect x="190" y="111" width="112" height="25" rx="12" fill="#d9dbe4" stroke="#111018" stroke-width="5"/>
+<rect x="598" y="111" width="112" height="25" rx="12" fill="#d9dbe4" stroke="#111018" stroke-width="5"/>
+<!-- top center plate -->
+<path d="M350 82Q450 66 550 82L565 117Q450 140 335 117Z" fill="#17161e" stroke="#09090e" stroke-width="6"/>
+<path d="M370 91H530" stroke="url(#purple)" stroke-width="5" stroke-linecap="round"/>
+<text x="450" y="116" font-family="Arial,sans-serif" font-size="20" font-weight="900" letter-spacing="5" fill="#e7c3ff" text-anchor="middle">TERROR</text>
+<!-- left analog stick housing -->
+<circle cx="300" cy="230" r="79" fill="#c4c5cf" stroke="#17151e" stroke-width="9"/>
+<circle cx="300" cy="230" r="67" fill="#24232c" stroke="url(#purple)" stroke-width="7"/>
+<circle cx="300" cy="230" r="54" fill="url(#button)" stroke="#050509" stroke-width="5"/>
+<circle cx="300" cy="230" r="42" fill="none" stroke="#777483" stroke-width="3" opacity=".65"/>
+<path d="M272 215Q300 194 328 215M272 245Q300 266 328 245" fill="none" stroke="#5d5a68" stroke-width="3" opacity=".6"/>
+<!-- dpad -->
+<circle cx="310" cy="390" r="70" fill="#c6c7d0" stroke="#17151e" stroke-width="8"/>
+<path d="M291 333H329V371H367V409H329V447H291V409H253V371H291Z" fill="url(#button)" stroke="#050509" stroke-width="7" stroke-linejoin="round"/>
+<path d="M291 339H329M259 371H291M329 409H361" stroke="#777481" stroke-width="3" opacity=".6"/>
+<!-- right analog stick -->
+<circle cx="600" cy="350" r="79" fill="#c4c5cf" stroke="#17151e" stroke-width="9"/>
+<circle cx="600" cy="350" r="67" fill="#24232c" stroke="url(#purple)" stroke-width="7"/>
+<circle cx="600" cy="350" r="54" fill="url(#button)" stroke="#050509" stroke-width="5"/>
+<circle cx="600" cy="350" r="42" fill="none" stroke="#777483" stroke-width="3" opacity=".65"/>
+<path d="M572 335Q600 314 628 335M572 365Q600 386 628 365" fill="none" stroke="#5d5a68" stroke-width="3" opacity=".6"/>
+<!-- face button cluster -->
+<g stroke="#08080d" stroke-width="7">
+ <circle cx="745" cy="230" r="35" fill="url(#button)"/>
+ <circle cx="790" cy="275" r="35" fill="url(#button)"/>
+ <circle cx="700" cy="275" r="35" fill="url(#button)"/>
+ <circle cx="745" cy="320" r="35" fill="url(#button)"/>
 </g>
-<g fill="url(#violet)" stroke="#09090d" stroke-width="6">
-  <path d="M151 112 Q171 91 207 95 L280 99 Q299 101 303 119 L292 135 Q237 125 178 143Z"/>
-  <path d="M749 112 Q729 91 693 95 L620 99 Q601 101 597 119 L608 135 Q663 125 722 143Z"/>
+<g fill="#e4b9ff" font-family="Arial,sans-serif" font-size="25" font-weight="bold" text-anchor="middle">
+ <text x="745" y="239">Y</text><text x="790" y="284">B</text><text x="700" y="284">X</text><text x="745" y="329">A</text>
 </g>
-<g fill="#d8d9e2" stroke="#17151e" stroke-width="5">
-  <rect x="176" y="103" width="104" height="24" rx="12"/>
-  <rect x="620" y="103" width="104" height="24" rx="12"/>
+<!-- central function keys -->
+<g fill="#24232c" stroke="#09090e" stroke-width="5">
+ <rect x="374" y="177" width="58" height="28" rx="14"/>
+ <rect x="468" y="177" width="58" height="28" rx="14"/>
+ <rect x="425" y="226" width="50" height="50" rx="20"/>
 </g>
-<g fill="#17171d" stroke="#8e28e8" stroke-width="4">
-  <rect x="350" y="91" width="200" height="38" rx="18"/>
-  <rect x="372" y="139" width="66" height="24" rx="11"/>
-  <rect x="462" y="139" width="66" height="24" rx="11"/>
+<g fill="url(#purple)">
+ <path d="M394 186h18v10h-18zM488 186h18v10h-18z"/>
+ <circle cx="450" cy="251" r="9"/>
 </g>
-<g fill="#c77bff">
-  <circle cx="450" cy="110" r="5"/>
-  <circle cx="397" cy="151" r="3"/>
-  <circle cx="503" cy="151" r="3"/>
-</g>
-<g fill="none" stroke="#8c22e8" stroke-width="5" stroke-linecap="round" opacity=".9">
-  <path d="M270 70 Q310 63 350 72"/>
-  <path d="M630 70 Q590 63 550 72"/>
-  <path d="M120 190 Q170 169 222 181"/>
-  <path d="M780 190 Q730 169 678 181"/>
-</g>
-<g fill="none" stroke="#ffffff" stroke-width="3" opacity=".8">
-  <path d="M183 108h74"/>
-  <path d="M643 108h74"/>
-  <path d="M365 101h170"/>
-</g>
-
+<path d="M450 240V262M439 251H461" stroke="#f1d9ff" stroke-width="3" stroke-linecap="round"/>
+<!-- lower shell accent seams -->
+<path d="M215 478Q260 448 300 457M685 478Q640 448 600 457" fill="none" stroke="url(#purple)" stroke-width="7" stroke-linecap="round"/>
+<path d="M125 190Q160 171 202 180M775 190Q740 171 698 180" fill="none" stroke="#fff" stroke-width="4" opacity=".75" stroke-linecap="round"/>
+<path d="M250 75Q300 68 340 78M650 75Q600 68 560 78" fill="none" stroke="#fff" stroke-width="4" opacity=".8" stroke-linecap="round"/>
 </svg>
