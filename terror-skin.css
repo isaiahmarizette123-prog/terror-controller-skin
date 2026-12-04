@@ -1,0 +1,37 @@
+/* TERROR GAMING — custom controller skin
+   Keep terror-controller.svg beside this CSS file in the same repository.
+*/
+.controller.custom {
+  position:relative;
+  width:900px;height:600px;
+  background:url("terror-controller.svg") center/contain no-repeat;
+  overflow:visible;
+}
+.custom .button,.custom .face,.custom .trigger,.custom .bumper,
+.custom .stick,.custom .back,.custom .start,.custom .meta {box-sizing:border-box}
+.custom .abxy{position:absolute;left:666px;top:190px;width:160px;height:170px}
+.custom .button{position:absolute;width:62px;height:62px;border-radius:50%;background:transparent;border:2px solid transparent}
+.custom .button.pressed{background:rgba(166,65,255,.55);border:3px solid #e4baff;box-shadow:0 0 12px #a020f0,0 0 26px rgba(160,32,240,.9);transform:translateY(3px)}
+.custom .a{left:48px;top:112px}.custom .b{left:94px;top:67px}.custom .x{left:2px;top:67px}.custom .y{left:48px;top:22px}
+.custom .dpad{position:absolute;left:245px;top:325px;width:130px;height:130px}
+.custom .face{position:absolute;background:transparent}
+.custom .face.up,.custom .face.down{width:42px;height:55px;left:44px}
+.custom .face.up{top:0}.custom .face.down{bottom:0}
+.custom .face.left,.custom .face.right{width:55px;height:42px;top:44px}
+.custom .face.left{left:0}.custom .face.right{right:0}
+.custom .face.pressed{background:rgba(164,55,255,.55);box-shadow:0 0 12px #a020f0;border-radius:10px}
+.custom .stick{position:absolute;width:84px;height:84px;border-radius:50%;background:transparent;border:3px solid transparent}
+.custom .stick.left{left:258px;top:188px}.custom .stick.right{left:558px;top:308px}
+.custom .stick.pressed{border-color:#d9a5ff;box-shadow:0 0 13px #a020f0,inset 0 0 12px #a020f0}
+.custom .triggers{position:absolute;left:110px;top:48px;width:680px;height:70px}
+.custom .trigger{width:130px;height:60px;opacity:0;border-radius:24px}
+.custom .trigger.left{float:left}.custom .trigger.right{float:right}
+.custom .trigger.pressed{opacity:.85;background:rgba(160,32,240,.5);box-shadow:0 0 18px #a020f0}
+.custom .bumpers{position:absolute;left:110px;top:45px;width:680px;height:45px}
+.custom .bumper{width:150px;height:35px;opacity:0;border-radius:20px}
+.custom .bumper.left{float:left}.custom .bumper.right{float:right}
+.custom .bumper.pressed{opacity:1;background:rgba(160,32,240,.6);box-shadow:0 0 15px #a020f0}
+.custom .back,.custom .start{width:28px;height:28px;border-radius:50%;background:transparent}
+.custom .back.pressed,.custom .start.pressed{background:#a020f0;box-shadow:0 0 12px #a020f0}
+.custom .meta{position:absolute;left:438px;top:205px;width:40px;height:40px;border-radius:50%}
+.custom .meta.pressed{background:rgba(160,32,240,.7);box-shadow:0 0 16px #a020f0}
