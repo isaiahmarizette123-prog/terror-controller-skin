@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terror Controller Overlay</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent}
+  body{display:grid;place-items:center}
+  /* The artwork is 900x600 (3:2). This stage always fits the full image. */
+  #stage{position:relative;width:min(100vw,150vh);aspect-ratio:3/2;max-height:100vh;overflow:visible}
+  #skin{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+  .hit{position:absolute;transform:translate(-50%,-50%);pointer-events:none;background:transparent;border:2px solid transparent;border-radius:50%;transition:background .04s,box-shadow .04s}
+  .hit.on{background:rgba(160,32,240,.52);border-color:#e7c4ff;box-shadow:0 0 1.3cqw #a020f0,0 0 2.6cqw #a020f0}
+  .face{width:7%;height:11%}
+  #y{left:82.8%;top:38.3%} #b{left:87.8%;top:45.8%} #x{left:77.8%;top:45.8%} #a{left:82.8%;top:53.3%}
+  .dpad{width:5%;height:8%;border-radius:14%}
+  #du{left:34.6%;top:60.5%} #dd{left:34.6%;top:73.5%} #dl{left:28.8%;top:67%} #dr{left:40.3%;top:67%}
+  .stick-ring{width:17%;height:24%;border-radius:50%;border:0}
+  .stick-ring.on{background:rgba(160,32,240,.14);border:3px solid rgba(215,160,255,.9);box-shadow:0 0 16px #a020f0}
+  .stick-dot{position:absolute;left:50%;top:50%;width:34%;height:34%;border-radius:50%;background:rgba(205,145,255,.85);box-shadow:0 0 12px #a020f0;transform:translate(-50%,-50%);opacity:0}
+  .stick-ring.on .stick-dot{opacity:.9}
+  #ls{left:33.33%;top:38.33%} #rs{left:66.67%;top:58.33%}
+  .shoulder{width:16%;height:8%;border-radius:24%}
+  #lb{left:18%;top:15%} #rb{left:82%;top:15%}
+  .trigger{width:16%;height:11%;border-radius:24%}
+  #lt{left:18%;top:20%} #rt{left:82%;top:20%}
+  .small{width:5%;height:7%;border-radius:50%}
+  #back{left:46%;top:30%} #start{left:58%;top:30%} #home{left:51.7%;top:30%}
+  #status{position:absolute;left:1%;bottom:1%;font:12px/1.3 Arial,sans-serif;color:rgba(255,255,255,.7);text-shadow:0 1px 3px #000;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="skin" src="./terror-controller.svg" alt="Terror white, black and purple Xbox controller skin">
+  <div class="hit face" id="y"></div><div class="hit face" id="b"></div><div class="hit face" id="x"></div><div class="hit face" id="a"></div>
+  <div class="hit dpad" id="du"></div><div class="hit dpad" id="dd"></div><div class="hit dpad" id="dl"></div><div class="hit dpad" id="dr"></div>
+  <div class="hit stick-ring" id="ls"><i class="stick-dot"></i></div><div class="hit stick-ring" id="rs"><i class="stick-dot"></i></div>
+  <div class="hit shoulder" id="lb"></div><div class="hit shoulder" id="rb"></div>
+  <div class="hit trigger" id="lt"></div><div class="hit trigger" id="rt"></div>
+  <div class="hit small" id="back"></div><div class="hit small" id="start"></div><div class="hit small" id="home"></div>
+  <div id="status">Connect an Xbox controller</div>
+</div>
+<script>
+(()=> {
+ const el=id=>document.getElementById(id);
+ const set=(id,on)=>el(id).classList.toggle('on',!!on);
+ const val=(g,i)=>!!(g.buttons[i]&&g.buttons[i].pressed);
+ function update(){
+   const pads= navigator.getGamepads ? navigator.getGamepads() : [];
+   const g=Array.from(pads).find(p=>p&&p.connected);
+   el('status').textContent=g?'Controller connected':'Connect an Xbox controller';
+   if(g){
+    [['a',0],['b',1],['x',2],['y',3],['lb',4],['rb',5],['lt',6],['rt',7],['back',8],['start',9],['ls',10],['rs',11],['du',12],['dd',13],['dl',14],['dr',15],['home',16]].forEach(([id,i])=>set(id,val(g,i)));
+    [['ls',0,1],['rs',2,3]].forEach(([id,xi,yi])=>{
+      const x=g.axes[xi]||0,y=g.axes[yi]||0;
+      el(id).querySelector('.stick-dot').style.left=(50+x*28)+'%';
+      el(id).querySelector('.stick-dot').style.top=(50+y*28)+'%';
+      if(Math.abs(x)>.12||Math.abs(y)>.12)set(id,true);
+    });
+   } else {
+    document.querySelectorAll('.hit').forEach(x=>x.classList.remove('on'));
+   }
+   requestAnimationFrame(update);
+ }
+ window.addEventListener('gamepadconnected',()=>{});
+ update();
+})();
+</script>
+</body>
+</html>
